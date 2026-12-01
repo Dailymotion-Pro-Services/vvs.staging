@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News | Palermo F.C. – VVS sample</title>
+<meta name="description" content="Discover &quot;News&quot; on the official Palermo F.C. website: information, updates, and exclusive content about the club.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#fcbde5;--pink-strong:#e87dc4;--pink-hero:#ff95e7;--black:#000;--grey:#666;--font:'Lato',Helvetica,Arial,sans-serif;}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:#000;background:#fff}
+a{color:inherit;text-decoration:none}
+.topbar{height:40px;background:var(--pink);display:flex;justify-content:flex-end;align-items:center}
+.topbar a{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:0 20px;height:40px}
+.topbar .globe{background:#f5a9d8;width:64px;justify-content:center;padding:0}
+.topbar svg{width:22px;height:22px}
+.header{height:100px;background:var(--black);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 30px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.08em;font-size:15px}
+.logo svg{width:84px;height:60px}
+.nav{display:flex;align-items:center;gap:22px;font-size:15px;text-transform:uppercase}
+.nav a{display:flex;align-items:center;gap:6px}
+.chev{width:16px;height:16px}
+.nav .sep{width:1px;height:30px;background:#fff;opacity:.7}
+.nav svg.icon{width:24px;height:24px}
+.hero{height:310px;background:radial-gradient(120% 140% at 70% 20%,#ffb0ee 0%,#ff95e7 40%,#f77fd9 70%,#ff95e7 100%),linear-gradient(170deg,#ffa6ec,#f585da);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -10%;background:linear-gradient(160deg,transparent 35%,rgba(255,255,255,.18) 45%,transparent 55%),linear-gradient(20deg,transparent 55%,rgba(200,60,170,.18) 65%,transparent 75%)}
+.hero .wrap{position:relative;padding-top:90px}
+.crumb{font-size:14px}
+.hero h1{margin:14px 0 0;font-size:64px;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
+.wrap{max-width:1320px;margin:0 auto}
+.filters{display:flex;gap:15px;margin:32px 0 32px}
+.filters a{width:180px;height:49px;border:2px solid var(--grey);display:flex;align-items:center;justify-content:center;text-transform:uppercase;font-size:14px;color:#333}
+.filters a.active{background:var(--pink-strong);border-color:var(--pink-strong);color:#000}
+.vvs-block{margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{position:relative;display:block;aspect-ratio:750/1200;overflow:hidden;background:#151515;color:#fff}
+.card--wide{grid-column:span 2;aspect-ratio:auto}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card__overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 45%,rgba(0,0,0,.75) 100%)}
+.card__body{position:absolute;left:24px;right:24px;bottom:28px;display:flex;flex-direction:column;align-items:flex-start}
+.card__play{width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card__play svg{width:22px;height:22px;fill:#000}
+.card__title{font-weight:400;font-size:27px;line-height:1.05;margin-bottom:22px}
+.card__more{font-size:13px;text-transform:uppercase;border-bottom:2px solid #fff;padding-bottom:4px}
+.pager{display:flex;justify-content:center;align-items:center;gap:40px;padding:36px 0 44px;font-size:19px}
+.pager .current{color:var(--pink-strong)}
+.pager svg{width:22px;height:22px}
+.sponsors{background:#000;display:flex;justify-content:center;gap:40px;padding:22px 0 0;color:var(--pink-hero);font-weight:700;font-size:24px}
+.sponsors .sbc{font-style:italic;font-size:20px}
+.sponsors .puma{font-size:32px;letter-spacing:.04em}
+.footer{background:#000;color:#fff;padding:60px 30px 40px;display:flex;justify-content:space-between}
+.footer p{margin:0 0 14px;font-size:16px}
+.footer .social{display:flex;flex-direction:column;align-items:flex-end;gap:24px}
+.footer .social div{display:flex;gap:26px;font-size:14px;font-weight:700}
+.bottombar{background:var(--pink);display:flex;justify-content:center;gap:16px;padding:22px 0;font-size:14px;text-transform:uppercase}
+.bottombar a{text-decoration:underline}
+/* VVS brand alignment (Palermo pink/black) */
+.vv-story{--vvs-highlight-font:var(--font);--vvs-normal-font:var(--font);--vvs-pop-highlight-clr:#e87dc4;--vvs-tag-bg:#e87dc4;--vvs-tag-color:#000;--vvs-inside-tag-bg:#e87dc4;--vvs-inside-tag-color:#000}
+@media (max-width:1360px){.wrap{padding:0 20px}}
+@media (max-width:900px){.nav a:not(.keep),.nav .sep{display:none}.grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:44px}.filters{flex-wrap:wrap}.filters a{width:calc(50% - 8px)}.footer{flex-direction:column;gap:30px}.footer .social{align-items:flex-start}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.card--wide{grid-column:auto;aspect-ratio:750/1200}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="https://www.palermofc.com/en/reserved-area/become-a-pinker"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.5"/><path d="M5.5 18.5c1.8-2.4 4-3.5 6.5-3.5s4.7 1.1 6.5 3.5"/></svg>Sign In/Up</a>
+  <a class="globe" href="https://www.palermofc.com/en/news" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"/></svg></a>
+</div>
+<header class="header">
+  <a class="logo" href="https://www.palermofc.com/en" aria-label="Palermo F.C.">
+    <svg viewBox="0 0 84 60" fill="#fff"><path d="M4 10l40 14-8 6zM8 22l34 10-6 6zM14 34l26 6-5 6zM46 18c10-8 26-6 32 4-6 0-10 2-12 6 4 6 2 16-8 22l-6-6c8-4 8-12 2-16z"/></svg>
+  </a>
+  <nav class="nav">
+    <a href="https://www.palermofc.com/en/news">News and Media</a>
+    <a href="#">Teams <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+    <a href="#">Season <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+    <a href="#">Ticket Office <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+    <a href="https://www.palermofc.com/en/reserved-area/become-a-pinker">Pinkers</a>
+    <a href="https://store.palermofc.com/en/">Shop</a>
+    <a class="keep" href="#" aria-label="Search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg></a>
+    <span class="sep"></span>
+    <a class="keep" href="#" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <a class="crumb" href="https://www.palermofc.com/en">Home</a>
+    <h1>News</h1>
+  </div>
+</section>
+<main class="wrap">
+  <div class="filters" id="news-filters">
+    <a href="https://www.palermofc.com/en/news">All news</a>
+    <a href="https://www.palermofc.com/en/news?types=news">News</a>
+    <a href="https://www.palermofc.com/en/news?types=gallery">Gallery</a>
+    <a class="active" href="https://www.palermofc.com/en/news?types=video">Video</a>
+  </div>
+  <section class="vvs-block" id="vvs-placement">
+    <div class="vv-story" playlistId="xefgfm" playerId="x8l8r" numOfVideos="10"></div>
+  </section>
+  <section class="grid">
+      <a class="card card--wide" href="https://www.palermofc.com/en/video/palermo-women-roma-calcio-femminile-0-2-highlights">
+        <img src="https://assets.palermofc.com/wp-content/uploads/2026/11/GRB-50-scaled.jpg" alt="Palermo Women VS Roma Calcio Femminile 0-2: highlights" loading="eager">
+        <span class="card__overlay"></span>
+        <span class="card__body">
+          <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>
+          <strong class="card__title">Palermo Women VS Roma Calcio Femminile 0-2: highlights</strong>
+          <span class="card__more">Scopri di più</span>
+        </span>
+      </a>
+      <a class="card" href="https://www.palermofc.com/en/video/palermo-fc-vs-benevento-calcio-3-0-highlights">
+        <img src="https://assets.palermofc.com/wp-content/uploads/2026/11/4TP_7738-scaled.jpg" alt="Palermo FC VS Benevento Calcio 3-0: highlights" loading="eager">
+        <span class="card__overlay"></span>
+        <span class="card__body">
+          <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>
+          <strong class="card__title">Palermo FC VS Benevento Calcio 3-0: highlights</strong>
+          <span class="card__more">Scopri di più</span>
+        </span>
+      </a>
+      <a class="card" href="https://www.palermofc.com/en/video/palermo-fc-vs-benevento-calcio-inzaghi-and-magnani-post-match-interviews">
+        <img src="https://assets.palermofc.com/wp-content/uploads/2026/11/GM102654-1-750x1200.jpg" alt="Palermo FC VS Benevento Calcio: Inzaghi and Magnani post match interviews" loading="lazy">
+        <span class="card__overlay"></span>
+        <span class="card__body">
+          <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>
+          <strong class="card__title">Palermo FC VS Benevento Calcio: Inzaghi and Magnani post match interviews</strong>
+          <span class="card__more">Scopri di più</span>
+        </span>
+      </a>
+      <a class="card" href="https://www.palermofc.com/en/video/road-to-palermo-fc-vs-benevento-calcio-inzaghi-press-conference">
+        <img src="https://assets.palermofc.com/wp-content/uploads/2026/11/TP3_4951-750x1200.jpg" alt="Road to Palermo FC VS Benevento Calcio: Inzaghi press conference" loading="lazy">
+        <span class="card__overlay"></span>
+        <span class="card__body">
+          <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>
+          <strong class="card__title">Road to Palermo FC VS Benevento Calcio: Inzaghi press conference</strong>
+          <span class="card__more">Scopri di più</span>
+        </span>
+      </a>
+      <a class="card" href="https://www.palermofc.com/en/video/palermo-women-denise-licari-a-palermofc-com">
+        <img src="https://assets.palermofc.com/wp-content/uploads/2026/11/TP1_3430-750x1200.jpg" alt="Palermo Women: Denise Licari at palermofc.com" loading="lazy">
+        <span class="card__overlay"></span>
+        <span class="card__body">
+          <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>
+          <strong class="card__title">Palermo Women: Denise Licari at palermofc.com</strong>
+          <span class="card__more">Scopri di più</span>
+        </span>
+      </a>
+      <a class="card" href="https://www.palermofc.com/en/video/palermo-fc-vs-fc-sudtirol-4-1-highlights">
+        <img src="https://assets.palermofc.com/wp-content/uploads/2026/11/TP4_6820-1-750x1200.jpg" alt="Palermo FC VS FC Sudtirol 4-1: highlights" loading="lazy">
+        <span class="card__overlay"></span>
+        <span class="card__body">
+          <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>
+          <strong class="card__title">Palermo FC VS FC Sudtirol 4-1: highlights</strong>
+          <span class="card__more">Scopri di più</span>
+        </span>
+      </a>
+      <a class="card" href="https://www.palermofc.com/en/video/palermo-fc-vs-fc-sudtirol-inzaghi-and-perin-post-match-interviews">
+        <img src="https://assets.palermofc.com/wp-content/uploads/2026/11/TP1_5950-750x1200.jpg" alt="Palermo FC VS FC Sudtirol: Inzaghi and Perin post match interviews" loading="lazy">
+        <span class="card__overlay"></span>
+        <span class="card__body">
+          <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>
+          <strong class="card__title">Palermo FC VS FC Sudtirol: Inzaghi and Perin post match interviews</strong>
+          <span class="card__more">Scopri di più</span>
+        </span>
+      </a>
+      <a class="card" href="https://www.palermofc.com/en/video/road-to-palermo-fc-vs-fc-sudtirol-inzaghi-at-palermofc-com">
+        <img src="https://assets.palermofc.com/wp-content/uploads/2026/11/TP2_5076-750x1200.jpg" alt="Road to Palermo FC VS FC Sudtirol: Inzaghi at palermofc.com" loading="lazy">
+        <span class="card__overlay"></span>
+        <span class="card__body">
+          <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>
+          <strong class="card__title">Road to Palermo FC VS FC Sudtirol: Inzaghi at palermofc.com</strong>
+          <span class="card__more">Scopri di più</span>
+        </span>
+      </a>
+      <a class="card" href="https://www.palermofc.com/en/video/us-catanzaro-vs-palermo-fc-3-1-highlights">
+        <img src="https://assets.palermofc.com/wp-content/uploads/2026/11/AL1_0607-750x1200.jpg" alt="US Catanzaro VS Palermo FC 3-1: highlights" loading="lazy">
+        <span class="card__overlay"></span>
+        <span class="card__body">
+          <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>
+          <strong class="card__title">US Catanzaro VS Palermo FC 3-1: highlights</strong>
+          <span class="card__more">Scopri di più</span>
+        </span>
+      </a>
+      <a class="card" href="https://www.palermofc.com/en/video/us-catanzaro-vs-palermo-fc-inzaghi-and-ceccaroni-post-match-interviews">
+        <img src="https://assets.palermofc.com/wp-content/uploads/2026/11/MLG_2055-1-750x1200.jpg" alt="US Catanzaro VS Palermo FC: Inzaghi and Ceccaroni post match interviews" loading="lazy">
+        <span class="card__overlay"></span>
+        <span class="card__body">
+          <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>
+          <strong class="card__title">US Catanzaro VS Palermo FC: Inzaghi and Ceccaroni post match interviews</strong>
+          <span class="card__more">Scopri di più</span>
+        </span>
+      </a>
+      <a class="card" href="https://www.palermofc.com/en/video/road-to-us-catanzaro-vs-palermo-fc-inzaghi-press-conference-2">
+        <img src="https://assets.palermofc.com/wp-content/uploads/2026/11/TP3_4806-750x1200.jpg" alt="Road to US Catanzaro VS Palermo FC: Inzaghi press conference" loading="lazy">
+        <span class="card__overlay"></span>
+        <span class="card__body">
+          <span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>
+          <strong class="card__title">Road to US Catanzaro VS Palermo FC: Inzaghi press conference</strong>
+          <span class="card__more">Scopri di più</span>
+        </span>
+      </a>
+  </section>
+  <nav class="pager" aria-label="Pagination">
+    <span class="current">1</span><a href="https://www.palermofc.com/en/news?types=video&amp;page=2">2</a><span>…</span><a href="https://www.palermofc.com/en/news?types=video&amp;page=98">98</a>
+    <a href="https://www.palermofc.com/en/news?types=video&amp;page=2" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </nav>
+</main>
+<div class="sponsors"><span class="sbc">Sicily by Car</span><span class="puma">PUMA</span></div>
+<footer class="footer">
+  <div>
+    <svg viewBox="0 0 84 60" fill="#fff" width="70" height="50" style="margin-bottom:24px"><path d="M4 10l40 14-8 6zM8 22l34 10-6 6zM14 34l26 6-5 6zM46 18c10-8 26-6 32 4-6 0-10 2-12 6 4 6 2 16-8 22l-6-6c8-4 8-12 2-16z"/></svg>
+    <p><strong>Palermo Football Club S.p.A.</strong></p>
+    <p>Palermo F.C. All rights reserved</p>
+    <p>F.C. and VAT n. 06804260823</p>
+    <p style="margin-top:26px">Soggetta all'attività di direzione e coordinamento della Società di diritto inglese City Football Group Limited</p>
+  </div>
+  <div class="social">
+    <div><span>Facebook</span><span>Instagram</span><span>YouTube</span><span>X</span><span>LinkedIn</span><span>TikTok</span></div>
+    <span style="font-size:12px;font-weight:700">IM*MEDIA</span>
+  </div>
+</footer>
+<div class="bottombar"><a href="#">Help Centre</a><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a><a href="#">Credits</a><a href="#">Cookie Settings</a></div>
+<script src="https://staging.dmvs-apac.com/vertical-video-story/vv-stories.min.js"></script>
+</body>
+</html>
