@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BILD Creator Club</title>
+<style>body { margin: 0; padding: 16px; } .vertical-video-carousel { width: 100%; max-width: 1200px; margin: auto; } green-feed-carousel { display: block; width: 100%; min-height: 340px; }
+/* Size the direct card wrappers in the embed's horizontal flex row. */
+green-feed-carousel [class*="carouselContent"] > :has(picture) {
+  flex: 0 0 194px !important;
+  width: 194px !important;
+  height: 345px !important;
+}
+green-feed-carousel [class*="carouselContent"] :is(a, picture):has(img[alt="poster"]),
+green-feed-carousel [class*="carouselContent"] img[alt="poster"] {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+green-feed-carousel img[alt="poster"] { object-fit: cover; }
+.vertical-video-carousel--grad-bg { background: linear-gradient(100deg, #865edb, #b93482 38%, #e80016 65%, #ffd200 84%, #ff8497); padding-block: 16px; }
+</style>
+</head>
+<body>
+  <div class="vertical-video-carousel vertical-video-carousel--grad-bg" data-embed-id="4IxjIUui">
+  <green-feed-carousel embed-id="4IxjIUui" data-user-has-premium="0" data-hide-brand-logo="false" data-brand-logo-url="https://creator.bild.de/" data-use-carousel-logo-wrapper="true" style="--gfc-font-subtitle: 'Gotham XNarrow', 'Avenir Next Condensed', sans-serif-condensed, 'Arial Narrow', 'Arial Nova', sans-serif; --gfc-font-title: 'Gotham Cond', 'HelveticaNeue-CondensedBold', 'Helvetica Neue', 'Franklin Gothic', sans-serif-condensed, 'Arial Narrow', 'Arial Nova', sans-serif; --gfc-font-body: 'Gotham XNarrow', 'Avenir Next Condensed', sans-serif-condensed, 'Arial Narrow', 'Arial Nova', sans-serif;"></green-feed-carousel>
+  </div>
+  <script fetchpriority="high" crossorigin="anonymous" referrerpolicy="no-referrer" src="https://cdn.greenvideo.io/carousel/gfc.js" async="" data-license-key="1039eabb3342d16b9d3f09f4c38b4c700492b1b7"></script>
+</body>
+</html>
