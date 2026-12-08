@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>Vertical Video Story - Dashboard</title>
+<style id="dm-site-css">
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    font-family:"Times New Roman",Times,"Tinos",serif;
+    color:#222;
+    background:linear-gradient(90deg,#ebf9f9 0%,#ffffff 50%,#fdeeee 100%);
+    background-attachment:fixed;
+  }
+  .site-topbar{position:relative;height:60px}
+  .stream-note{position:absolute;top:24px;right:60px;font-family:Arial,Helvetica,"Arimo",sans-serif;font-size:14px}
+  .stream-note__label{color:#004dc2;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .stream-note__label svg{width:12px;height:12px}
+  .stream-note__pop{
+    display:none;position:absolute;right:0;top:22px;width:320px;padding:14px 16px;
+    background:#fff;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.12);
+    color:#444;font-size:13px;line-height:1.5;z-index:10
+  }
+  .stream-note__pop p{margin:0 0 10px}
+  .stream-note__pop a{color:#004dc2}
+  .stream-note:hover .stream-note__pop,.stream-note:focus-within .stream-note__pop{display:block}
+  .dashboard-title{
+    display:table;margin:0 auto 20px;padding:20px;
+    background:#fff;border-radius:16px;
+    box-shadow:0 0 18px rgba(120,210,255,.45);
+    font-family:"Times New Roman",Times,"Tinos",serif;
+    font-size:22px;font-weight:700;letter-spacing:.5px;color:#333;line-height:26px
+  }
+  .story-grid{
+    width:800px;max-width:calc(100% - 32px);margin:0 auto 40px;
+    display:grid;grid-template-columns:1fr 1fr;gap:20px
+  }
+  .story-card{
+    position:relative;display:flex;flex-direction:column;
+    background:#fff;border-radius:8px;padding:20px;min-height:205px;
+    box-shadow:0 1px 6px rgba(0,0,0,.14);
+    text-decoration:none;color:inherit;transition:transform .15s ease,box-shadow .15s ease
+  }
+  .story-card:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.16)}
+  .story-card__arrow{position:absolute;top:8px;right:16px;font-size:20px;color:#5b5b5b}
+  .story-card h3{margin:0 0 20px;font-size:16px;font-weight:400;color:#222;line-height:20px}
+  .story-card p{margin:0 0 20px;font-size:14px;line-height:20px;color:#666;flex:1}
+  .story-card p strong{color:#555}
+  .story-card__tags{display:flex;flex-wrap:wrap;gap:10px}
+  .story-card__tags span{
+    font-family:Arial,Helvetica,"Arimo",sans-serif;font-size:13px;color:#000;
+    background:#f2fff2;border:1px solid #d3e4d3;border-radius:12px;padding:2px 6px;line-height:17px
+  }
+  @media (max-width:760px){.story-grid{grid-template-columns:1fr}.stream-note{right:16px}}
+</style>
+</head>
+<body>
+<header class="site-topbar">
+  <div class="stream-note" tabindex="0">
+    <span class="stream-note__label">Played by STREAM URL
+      <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="0.5" y="3.5" width="8" height="8" fill="none" stroke="#004dc2"/><rect x="3.5" y="0.5" width="8" height="8" fill="#fff" stroke="#004dc2"/></svg>
+    </span>
+    <div class="stream-note__pop">
+      <p>All VVS examples here use the HLS player to play vertical videos in fullscreen mode Through the STREAM URL. Click the link below to view examples that use the Dailymotion player to play videos.</p>
+      <a href="https://staging.dmvs-apac.com/VVSStory-3/lab/index.html">Dailymotion Player Examples</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <h1 class="dashboard-title">Video Story Dashboard</h1>
+
+  <section class="story-grid" id="story-grid">
+    <a class="story-card" href="https://staging.dmvs-apac.com/VVSStory-3-h/lab/homepage_one.html">
+      <span class="story-card__arrow">→</span>
+      <h3>Single Playlist</h3>
+      <p>One playlist with an inline carousel and fullscreen viewing experience. This example also have <strong>CTA button</strong> for second and third video which can be configured as needed.</p>
+      <div class="story-card__tags"><span>CTA</span><span>Infinite</span><span>Single playlist</span></div>
+    </a>
+    <a class="story-card" href="https://staging.dmvs-apac.com/VVSStory-3-h/lab/endcard.html">
+      <span class="story-card__arrow">→</span>
+      <h3>Single Playlist: with End Card</h3>
+      <p>One playlist with an inline carousel and fullscreen viewing experience, <strong>with end card.</strong> Example shows end card on last slide with a call to action button. It can be configured as needed.</p>
+      <div class="story-card__tags"><span>End Card</span><span>Single playlist</span></div>
+    </a>
+    <a class="story-card" href="https://staging.dmvs-apac.com/VVSStory-3-h/lab/with_interstitial.html">
+      <span class="story-card__arrow">→</span>
+      <h3>Single Playlist: with Interstitial Outstream ad</h3>
+      <p>One playlist displayed as an inline carousel with fullscreen support, <strong>including interstitial Outstream ad</strong>. After every two slides, a blank third slide is inserted for ads—shown here using a Dailymotion outstream ad. Slide order is configurable.</p>
+      <div class="story-card__tags"><span>Outstream Ad</span><span>Infinite</span><span>Single playlist</span></div>
+    </a>
+    <a class="story-card" href="https://staging.dmvs-apac.com/VVSStory-3-h/lab/one_multi.html">
+      <span class="story-card__arrow">→</span>
+      <h3>Multiple Playlist: with an Inline Carousel</h3>
+      <p>Multiple playlists with one inline carousel and swipeable playlist in fullscreen mode.</p>
+      <div class="story-card__tags"><span>Multi playlist</span><span>Infinite</span></div>
+    </a>
+    <a class="story-card" href="https://staging.dmvs-apac.com/VVSStory-3-h/lab/multi_multi.html">
+      <span class="story-card__arrow">→</span>
+      <h3>Multiple Playlist: with multiple Inline Carousels</h3>
+      <p>Multiple playlists with multiple inline carousels and swipeable playlist in fullscreen mode.</p>
+      <div class="story-card__tags"><span>Multi inline carousel</span><span>Multi playlist</span><span>Infinite</span></div>
+    </a>
+    <a class="story-card" href="https://staging.dmvs-apac.com/VVSStory-3-h/lab/button_multi.html">
+      <span class="story-card__arrow">→</span>
+      <h3>Multiple Playlist: with Button</h3>
+      <p>Launch playlists via button with swipeable playlist in fullscreen mode.</p>
+      <div class="story-card__tags"><span>Launch Button</span><span>Multi playlist</span><span>Infinite</span></div>
+    </a>
+  </section>
+</main>
+</body>
+</html>
