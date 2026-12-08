@@ -37,4 +37,41 @@ Header (logo, News, Careers, Contact us, search), blue main nav (Brands, Audienc
 
 ## Phase 2 — VVS
 
-- Status: pending confirmation
+- Status: published
+- Confirmed by: SK Hassan, 2026-12-08
+- Source: `original/index.html` fetched from `dailymotion-pro-services/vvs.staging` on `main` (commit `ea87be5706ec196a4c7efaa7ec828ff33c089384`)
+- VVS path: `demos/DMPC-352_publisher-replica-acm-media-news/vvs/index.html`
+- Actual placement: after the first row of news cards, as a full-width row `section#vvs-row` inside `#news-grid`, between card 3 ("ACM partners with Passendo") and card 4 ("ACM’s Explore wins prestigious global INMA award")
+- Pages URL: [https://dailymotion-pro-services.github.io/vvs.staging/demos/DMPC-352_publisher-replica-acm-media-news/vvs/index.html](https://dailymotion-pro-services.github.io/vvs.staging/demos/DMPC-352_publisher-replica-acm-media-news/vvs/index.html)
+- Repository: `dailymotion-pro-services/vvs.staging`
+- Branch: `main`
+- VVS HTML commit SHA: `3664232a14908001dcfe253018df8ea3e4773813`
+- Published at: 2026-12-08T07:31:10Z
+- Jira attachment: `index.html` (attachment `692198`)
+
+### VVS settings
+
+- Embed: `<div class="vv-story" playlistId="xe2guy" playerId="x8l8r" numOfVideos="10">`
+- `playerId`: `x8l8r` (default, confirmed by requester)
+- `playlistId`: `xe2guy` (default, confirmed by requester)
+- `numOfVideos`: `10`
+- Block title: omitted
+- `--vvs-card-height`: script default
+- `lazyLoad`: off
+- Script URL: `https://staging.dmvs-apac.com/vertical-video-story/vv-stories.min.js` (version not verified)
+- Referrer: the page keeps `<meta name="referrer" content="no-referrer">`. The VVS script uses `referrerpolicy="no-referrer-when-downgrade"`, and the helper `script#vvs-referrer-exception` placed right before it applies the same policy to VVS-created `iframe`, `script`, `img` and `link` elements and `fetch()` calls for `dailymotion.com`, `dmcdn.net` and `dmvs-apac.com`.
+
+### Validation checks
+
+- Exactly one `.vv-story` element with `playlistId` and `playerId` set
+- Placement confirmed in the DOM: 3 cards before it, the INMA card right after it, parent `#news-grid`, spans the full grid width
+- Script order: `.vv-story` → `#vvs-referrer-exception` → `vv-stories.min.js`, at the end of `body`
+- Helper JavaScript parses without errors
+- All 9 news cards preserved; page-wide referrer policy preserved
+- `original/index.html` and `original/snapshot.json` are unchanged (checksums verified)
+
+### VVS limitations
+
+- Not rendered in a browser inside Dust: carousel rendering, playback, ads and playlist content are not verified.
+- The staging script version (expected v2.1.0) could not be verified because the script host is not reachable from the Computer.
+- The referrer helper does not cover XHR requests or players inserted as raw HTML. Check the real `Referer` header in browser DevTools.
