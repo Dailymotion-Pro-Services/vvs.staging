@@ -40,5 +40,34 @@ The publisher accepts only `.html`/`.md`, so `snapshot.json` is recorded here:
 
 ## Phase 2 – VVS
 
-- **Status:** pending confirmation
-- **Placement:** pending VVS confirmation
+- **Status:** published
+- **Confirmed by:** sk hassan, 2026-12-09
+- **Mode:** VVS-Stream (fixed stream template, default playlist)
+- **Source used:** latest `original/index.html` from `dailymotion-pro-services/vvs.staging` / `main`
+- **Requested placement:** after the card grid
+- **Actual placement:** after `div#cards` (card grid), as the last block inside `main#dashboard`
+- **VVS path:** `demos/DMPC-359_dmvs-apac-vvsstory-3-h-lab/vvs-stream/index.html`
+- **VVS Pages URL:** https://dailymotion-pro-services.github.io/vvs.staging/demos/DMPC-359_dmvs-apac-vvsstory-3-h-lab/vvs-stream/index.html
+- **Repository / branch:** `dailymotion-pro-services/vvs.staging` / `main`
+- **VVS HTML commit:** `f66e7001e540427f686cf437e490bd7c0495981a`
+- **Published at:** `2026-12-09T06:45:26Z`
+- **Jira attachment:** `index.html` (attachment `692308`)
+- **Playlist ID:** `xe2guy` · `data-vvs-id`: `dynamicStory`
+- **Dynamic ad slide:** `adPlayer.id` `x3oz8`, every 4th slide (`adIndex % 4 === 0`), dataParams `customConfig[keyvalues]=sport%26basketball&customConfig[dynamiciu]=USERID%252F12345`
+- **CTA config:** `xbs8jpu` → https://www.example.com · `xbs8jp6` "Explore more" → https://www.example3.com
+- **Script:** `https://staging.dmvs-apac.com/VVSStory-3-h/vv-stories.js` with `referrerpolicy="no-referrer-when-downgrade"`
+- **Referrer exception:** page sets `<meta name="referrer" content="no-referrer">`, so a scoped helper `#vvs-referrer-exception` is placed right before the VVS script (covers `dailymotion.com`, `dmcdn.net`, `dmvs-apac.com` and subdomains for `src`/`href` setters, `Element.prototype.setAttribute` and `window.fetch`).
+
+### Validation checks
+
+- One `.vv-story` container with `playlistId="xe2guy"` and `data-vvs-id="dynamicStory"`; its previous sibling is `#cards`, parent is `main#dashboard`.
+- Script order: container → `VVStory` config → referrer helper → `vv-stories.js`.
+- Inline scripts pass `node --check`.
+- Diff against the original is a pure insertion; the 6 cards and all other markup are unchanged. `original/` was not modified.
+
+### Limitations
+
+- **Template correction:** the stock VVS-Stream config snippet was missing one closing brace (`SyntaxError: Unexpected token ';'`). One `}` was added to close the `dynamicStory` object; no values were changed.
+- XHR requests and players inserted as raw HTML are not covered by the referrer helper. Check the real `Referer` header in browser DevTools.
+- Playback, ad delivery, CTA behaviour and `vv-stories.js` availability were not checked in a browser inside Dust.
+- Phase 1 limitations above still apply.
